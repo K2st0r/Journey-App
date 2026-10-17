@@ -1,0 +1,23 @@
+{
+    "id": "tk-3d-model",
+    "name": "tk-3d-model threejs--gltf模型加载展示组件",
+    "displayName": "tk-3d-model threejs--gltf模型加载展示组件",
+    "version": "0.0.1",
+    "description": "基于threeJS的3d模型展示器，可修改场景背景色，可自行设置环境光，聚光灯，直线光属性，可播放模型动画",
+    "keywords": [
+        "threejs,3D模型,gltf,3d,model"
+    ],
+    "dcloudext": {
+        "category": [
+            "前端组件",
+            "通用组件"
+        ]
+    },
+    "dependencies": {
+        "i": "^0.3.7",
+        "npm": "^11.4.2",
+        "three": "^0.177.0",
+        "three-platformize": "^1.133.3",
+        "uqrcodejs": "^4.0.7"
+    }
+}

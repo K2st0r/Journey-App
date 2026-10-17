@@ -1,0 +1,30 @@
+# Local dependencies and build output
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+.idea/
+
+# Android/iOS signing material and local certificates
+keystore/*.keystore
+keystore/*.jks
+keystore/*.p12
+keystore/*.pem
+keystore/*.crt
+keystore/key.text
+*.keystore
+*.jks
+*.p12
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+local.config.*
+
+# Generated archives and logs
+*.apk
+*.aab
+*.ipa
+*.log
+
