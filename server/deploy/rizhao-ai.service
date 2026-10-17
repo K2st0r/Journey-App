@@ -1,0 +1,26 @@
+[Unit]
+Description=Rizhao AI API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www
+Group=www
+WorkingDirectory=/www/rizhao-ai
+# Change this absolute path if the installed Node version changes.
+ExecStart=/www/server/nodejs/v24.22.0/bin/node --env-file=/www/rizhao-ai/.env /www/rizhao-ai/index.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

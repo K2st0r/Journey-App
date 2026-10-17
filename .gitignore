@@ -28,3 +28,8 @@ local.config.*
 *.ipa
 *.log
 
+# Local development handoffs and deployment archives
+.competition-continuity/
+server-release/
+*.zip
+
