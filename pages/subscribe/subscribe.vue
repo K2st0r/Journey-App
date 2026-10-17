@@ -1041,8 +1041,8 @@
 
 				// 使用默认账号登录
 				const loginData = {
-					username: 'zhangsan',
-					password: '123456'
+					username: 'demo-user',
+					password: 'demo-password'
 				};
 
 				// 模拟登录请求
@@ -1055,7 +1055,7 @@
 						code: 200,
 						msg: "登录成功",
 						data: {
-							token: "fdc0a43d65a041458b868dd79a36a6ea",
+							token: "demo-token",
 							userInfo: {
 								id: 1,
 								username: "zhangsan",
