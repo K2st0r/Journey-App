@@ -1,0 +1,130 @@
+<form id="edit-form" class="form-horizontal form-ajax" role="form" data-toggle="validator" method="POST" action="">
+    {:token()}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Name')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-name" class="form-control" name="row[name]" type="text" value="{$row.name|htmlentities}" data-rule="required" placeholder="{:__('Name')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Image')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-image" class="form-control" name="row[image]" type="text" value="{$row.image|htmlentities}" data-rule="required" placeholder="{:__('Image')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Images')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-images" class="form-control" name="row[images]" type="text" value="{$row.images|htmlentities}" placeholder="{:__('Images')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Period')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-period" class="form-control" name="row[period]" type="text" value="{$row.period|htmlentities}" placeholder="{:__('Period')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Description')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-description" class="form-control" name="row[description]" rows="4" placeholder="{:__('Description')}">{$row.description|htmlentities}</textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Location')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-location" class="form-control" name="row[location]" type="text" value="{$row.location|htmlentities}" placeholder="{:__('Location')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Category')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="categoryList" item="vo" key="key"}
+                <label><input id="c-category-{$key}" name="row[category_id]" type="radio" value="{$key}" {eq name="key" value="$row.category_id"}checked{/eq} /> {$vo}</label>
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Tags')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-tags" class="form-control" name="row[tags]" type="text" value="{$row.tags|htmlentities}" placeholder="{:__('Tags')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Rating')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-rating" class="form-control" name="row[rating]" type="number" step="0.1" min="0" max="5" value="{$row.rating}" placeholder="{:__('Rating')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Historical value')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-historical_value" class="form-control" name="row[historical_value]" type="number" step="0.1" min="0" max="5" value="{$row.historical_value}" placeholder="{:__('Historical value')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Artistic value')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-artistic_value" class="form-control" name="row[artistic_value]" type="number" step="0.1" min="0" max="5" value="{$row.artistic_value}" placeholder="{:__('Artistic value')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Preservation state')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-preservation_state" class="form-control" name="row[preservation_state]" type="number" step="0.1" min="0" max="5" value="{$row.preservation_state}" placeholder="{:__('Preservation state')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Is new')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="isNewList" item="vo" key="key"}
+                <label><input id="c-is_new-{$key}" name="row[is_new]" type="radio" value="{$key}" {eq name="key" value="$row.is_new"}checked{/eq} /> {$vo}</label>
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Is featured')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="isFeaturedList" item="vo" key="key"}
+                <label><input id="c-is_featured-{$key}" name="row[is_featured]" type="radio" value="{$key}" {eq name="key" value="$row.is_featured"}checked{/eq} /> {$vo}</label>
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('View count')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-view_count" class="form-control" name="row[view_count]" type="number" min="0" value="{$row.view_count}" placeholder="{:__('View count')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Favorite count')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-favorite_count" class="form-control" name="row[favorite_count]" type="number" min="0" value="{$row.favorite_count}" placeholder="{:__('Favorite count')}" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Coordinates')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-coordinates" class="form-control" name="row[coordinates]" type="text" value="{$row.coordinates|htmlentities}" placeholder="{:__('Coordinates')}" />
+        </div>
+    </div>
+    <div class="form-group hidden layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

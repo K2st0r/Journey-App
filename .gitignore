@@ -33,3 +33,27 @@ local.config.*
 server-release/
 *.zip
 
+# Recovered legacy sources: keep bundled static libraries, not application builds
+!legacy/**/dist/
+!legacy/**/dist/**
+legacy/digital-human/dist/
+legacy/**/node_modules/
+legacy/**/vendor/
+legacy/**/runtime/
+legacy/**/logs/
+legacy/**/.user.ini
+legacy/**/.env
+legacy/**/.env.*
+legacy/admin/public/uploads/
+legacy/php-api/uploads/avatar/
+legacy/php-api/uploads/avatars/
+legacy/php-api/uploads/posts/
+legacy/php-api/uploads/temp/
+legacy/digital-human/public/lit/
+legacy/**/*.gguf
+legacy/**/*.safetensors
+legacy/**/*.onnx
+legacy/**/*.7z
+legacy/**/*.tar.gz
+legacy/**/*.bak
+

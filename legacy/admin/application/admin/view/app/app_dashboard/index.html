@@ -1,0 +1,412 @@
+<style type="text/css">
+    .sm-st {
+        background: #fff;
+        padding: 20px;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+        border-radius: 3px;
+        margin-bottom: 20px;
+    }
+
+    .sm-st-icon {
+        width: 60px;
+        height: 60px;
+        display: inline-block;
+        line-height: 60px;
+        text-align: center;
+        font-size: 30px;
+        background: #eee;
+        -webkit-border-radius: 5px;
+        -moz-border-radius: 5px;
+        border-radius: 5px;
+        float: left;
+        margin-right: 10px;
+        color: #fff;
+    }
+
+    .sm-st-info {
+        padding-top: 2px;
+    }
+
+    .sm-st-info span {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .sm-st-info small {
+        font-size: 12px;
+        color: #999;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .st-red {
+        background-color: #F05050;
+    }
+
+    .st-green {
+        background-color: #27C24C;
+    }
+
+    .st-blue {
+        background-color: #23b7e5;
+    }
+
+    .st-orange {
+        background-color: #f39c12;
+    }
+
+    .st-purple {
+        background-color: #9b59b6;
+    }
+
+    .st-teal {
+        background-color: #1abc9c;
+    }
+
+    .stats .stat-icon {
+        color: #28bb9c;
+        display: inline-block;
+        font-size: 26px;
+        text-align: center;
+        vertical-align: middle;
+        width: 50px;
+        float: left;
+    }
+
+    .stat {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+    }
+
+    .stat .value {
+        font-size: 20px;
+        line-height: 24px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 500;
+    }
+
+    .stat .name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 5px 0;
+    }
+
+    .stat-col {
+        margin:0 0 10px 0;
+    }
+
+    .stat-col .progress {
+        height: 2px;
+    }
+
+    .stat-col .progress-bar {
+        line-height: 2px;
+        height: 2px;
+    }
+
+    .growth-rate {
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .growth-up { color: #27C24C; }
+    .growth-down { color: #F05050; }
+    .growth-stable { color: #999; }
+
+    #statistics .panel {
+        min-height: 150px;
+    }
+
+    #statistics .panel h5 {
+        font-size: 14px;
+    }
+</style>
+
+<div class="panel panel-default panel-intro">
+    <div class="panel-heading">
+        {:build_heading('智绘日照APP数据总览', false)}
+        <ul class="nav nav-tabs">
+            <li class="active"><a href="#one" data-toggle="tab">业务总览</a></li>
+            <li><a href="#two" data-toggle="tab">趋势分析</a></li>
+        </ul>
+    </div>
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+
+                <!-- 核心指标卡片 -->
+                <div class="row">
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-red"><i class="fa fa-users"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalAppUsers|number_format}</span>
+                                APP用户总数
+                                <small>今日新增: {$todayAppUsers} | 本周新增: {$weekAppUsers}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-blue"><i class="fa fa-shopping-cart"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalOrders|number_format}</span>
+                                商城订单总数
+                                <small>今日订单: {$todayOrders} | 销售额: ¥{$totalSales|number_format}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-green"><i class="fa fa-ticket"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalTicketOrders|number_format}</span>
+                                门票订单总数
+                                <small>今日订单: {$todayTicketOrders} | 收入: ¥{$ticketRevenue|number_format}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-purple"><i class="fa fa-comments"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalPosts|number_format}</span>
+                                社区帖子总数
+                                <small>今日发帖: {$todayPosts} | 回复: {$totalReplies|number_format}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二行指标卡片 -->
+                <div class="row">
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-teal"><i class="fa fa-diamond"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalHeritage|number_format}</span>
+                                文物总数
+                                <small>今日新增: {$todayHeritage} | 推荐: {$featuredHeritage}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-orange"><i class="fa fa-star"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$newHeritage|number_format}</span>
+                                新增文物
+                                <small>特色收藏 | 推荐展示</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-blue"><i class="fa fa-calendar"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalCategories|number_format}</span>
+                                论坛分类
+                                <small>活跃讨论 | 互动社区</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="sm-st clearfix">
+                            <span class="sm-st-icon st-green"><i class="fa fa-map-marker"></i></span>
+                            <div class="sm-st-info">
+                                <span>{$totalAddresses|number_format}</span>
+                                收货地址
+                                <small>用户便民 | 物流配送</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 趋势图表 -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div id="echart" style="height:350px;width:100%;"></div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card sameheight-item stats">
+                            <div class="card-block">
+                                <div class="row row-sm stats-container">
+                                    <div class="col-xs-6 stat-col">
+                                        <div class="stat-icon"><i class="fa fa-cube"></i></div>
+                                        <div class="stat">
+                                            <div class="value">{$totalProducts}</div>
+                                            <div class="name">商品总数</div>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-info" style="width: {if condition="$totalProducts > 0"}{php}echo min($activeProducts/$totalProducts*100, 100);{/php}{else}0{/if}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 stat-col">
+                                        <div class="stat-icon"><i class="fa fa-building"></i></div>
+                                        <div class="stat">
+                                            <div class="value">{$totalBuildings}</div>
+                                            <div class="name">景点总数</div>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-success" style="width: {if condition="$totalBuildings > 0"}{php}echo min($activeBuildings/$totalBuildings*100, 100);{/php}{else}0{/if}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 stat-col">
+                                        <div class="stat-icon"><i class="fa fa-undo"></i></div>
+                                        <div class="stat">
+                                            <div class="value">{$refundRate}%</div>
+                                            <div class="name">退款率</div>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-warning" style="width: {$refundRate}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 stat-col">
+                                        <div class="stat-icon"><i class="fa fa-map-marker"></i></div>
+                                        <div class="stat">
+                                            <div class="value">{$totalAddresses}</div>
+                                            <div class="name">收货地址</div>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-info" style="width: 20%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 详细统计面板 -->
+                <div class="row" style="margin-top:15px;" id="statistics">
+                    <div class="col-xs-6 col-md-4">
+                        <div class="panel bg-blue-gradient no-border">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label label-primary pull-right">实时</span>
+                                    <h5>商城数据</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h1 class="no-margins">{$activeProducts}</h1>
+                                            <div class="font-bold"><i class="fa fa-cube"></i>
+                                                <small>上架商品</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h1 class="no-margins">¥{$todayOrderAmount|number_format}</h1>
+                                            <div class="font-bold"><i class="fa fa-money"></i>
+                                                <small>今日销售额</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-md-4">
+                        <div class="panel bg-green-gradient no-border">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label label-primary pull-right">实时</span>
+                                    <h5>门票数据</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h1 class="no-margins">{$totalTickets}</h1>
+                                            <div class="font-bold"><i class="fa fa-ticket"></i>
+                                                <small>门票种类</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h1 class="no-margins">¥{$totalRefundAmount|number_format}</h1>
+                                            <div class="font-bold"><i class="fa fa-undo"></i>
+                                                <small>退款金额</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-md-4">
+                        <div class="panel bg-purple-gradient no-border">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label label-primary pull-right">实时</span>
+                                    <h5>社区数据</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h1 class="no-margins">{$totalCategories}</h1>
+                                            <div class="font-bold"><i class="fa fa-tags"></i>
+                                                <small>分类数量</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h1 class="no-margins">{$todayReplies}</h1>
+                                            <div class="font-bold"><i class="fa fa-comment"></i>
+                                                <small>今日回复</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="tab-pane fade" id="two">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <h4>数据趋势分析</h4>
+                        <p>最近7天业务数据趋势对比</p>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="alert alert-info">
+                                    <h4>用户增长</h4>
+                                    <p>本周新增用户: <strong>{$weekAppUsers}</strong></p>
+                                    <p>增长率: 
+                                        <span class="growth-rate {if $userGrowthRate > 0}growth-up{elseif $userGrowthRate < 0}growth-down{else}growth-stable{/if}">
+                                            {if $userGrowthRate > 0}+{/if}{$userGrowthRate}%
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-success">
+                                    <h4>订单增长</h4>
+                                    <p>本周新增订单: <strong>{$thisWeekOrders|default=0}</strong></p>
+                                    <p>增长率: 
+                                        <span class="growth-rate {if $orderGrowthRate > 0}growth-up{elseif $orderGrowthRate < 0}growth-down{else}growth-stable{/if}">
+                                            {if $orderGrowthRate > 0}+{/if}{$orderGrowthRate}%
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-warning">
+                                    <h4>退款情况</h4>
+                                    <p>待处理退款: <strong>{$pendingRefunds}</strong></p>
+                                    <p>今日退款申请: <strong>{$todayRefunds}</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
