@@ -18,6 +18,18 @@
 			}
 		},
 		{
+			"path": "pages/ai/chat",
+			"style": {
+				"navigationBarTitleText": "日照同行 AI",
+				"navigationBarBackgroundColor": "#FFFFFF",
+				"disableScroll": true,
+				"app-plus": {
+					"softinputMode": "adjustResize",
+					"bounce": "none"
+				}
+			}
+		},
+		{
 			"path": "pages/login/login",
 			"style": {
 				"navigationBarTitleText": "",

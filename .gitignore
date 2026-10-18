@@ -30,6 +30,7 @@ local.config.*
 
 # Local development handoffs and deployment archives
 .competition-continuity/
+.agents/context/
 server-release/
 *.zip
 

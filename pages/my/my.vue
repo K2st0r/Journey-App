@@ -126,33 +126,6 @@
 				:contentText="{contentdown: '加载中...',contentrefresh: '加载中...',contentnomore: '没有更多数据了'}" />
 		</view>
 
-		<!-- AI助手全屏模态框 -->
-		<view class="ai-modal" v-if="showAIModal" @tap="closeAIModal">
-			<view class="ai-modal-content" @tap.stop>
-				<view class="ai-modal-header">
-					<view class="ai-modal-left">
-						<view class="ai-modal-back" @tap="goBackInWebview">
-							<uni-icons type="back" size="20" color="#ffffff"></uni-icons>
-						</view>
-						<view class="ai-modal-title">AI智能助手</view>
-					</view>
-					<view class="ai-modal-close" @tap="closeAIModal">
-						<uni-icons type="close" size="24" color="#ffffff"></uni-icons>
-					</view>
-				</view>
-				<view class="ai-modal-body">
-					<!-- 加载指示器 -->
-					<view class="ai-loading-overlay" v-if="aiWebviewLoading">
-						<view class="ai-loading-content">
-							<view class="ai-loading-spinner"></view>
-							<text class="ai-loading-text">AI助手加载中...</text>
-						</view>
-					</view>
-					<!-- webview -->
-					<web-view :src="aiAssistantUrl" class="ai-webview" @load="onWebviewLoad" @error="onWebviewError"></web-view>
-				</view>
-			</view>
-		</view>
 	</view>
 </template>
 
@@ -172,10 +145,6 @@
 				ticketCount: 0,
 				isLoadingData: false, // 标记是否正在加载数据
 				lastLoadTime: 0, // 上次加载数据的时间戳
-				// AI助手相关
-				showAIModal: false, // 控制AI助手模态框显示
-				aiAssistantUrl: 'https://www.zwolno.icu/174766490011645/apps/174772464740127?spm=a2ty02.30276013.0.0.714c74a1ydqZEA',
-				aiWebviewLoading: true // AI助手webview加载状态
 			}
 		},
 		onLoad() {
@@ -188,15 +157,6 @@
 			}
 		},
 
-		// 监听返回键
-		onBackPress() {
-			// 如果AI助手模态框是打开状态，先关闭模态框
-			if (this.showAIModal) {
-				this.closeAIModal();
-				return true; // 阻止默认返回行为
-			}
-			return false; // 允许默认返回行为
-		},
 		methods: {
 			// 获取头像URL
 			getAvatarUrl(avatar) {
@@ -526,94 +486,10 @@
 				}
 			},
 
-			// 打开AI智能助手
 			openAIAssistant() {
-				console.log('打开AI智能助手');
-				
-				// 显示震动反馈
-				uni.vibrateShort({
-					type: 'medium'
-				});
-				
-				// 重置加载状态并显示AI助手模态框
-				this.aiWebviewLoading = true;
-				this.showAIModal = true;
-			},
-
-			// 关闭AI助手模态框
-			closeAIModal() {
-				this.showAIModal = false;
-			},
-
-			// webview返回操作
-			goBackInWebview() {
-				console.log('webview返回操作');
-				
-				// 显示震动反馈
-				uni.vibrateShort({
-					type: 'light'
-				});
-				
-				// 提供用户选择：返回我的页面或刷新AI助手
-				uni.showActionSheet({
-					itemList: ['返回我的页面', '刷新AI助手'],
-					success: (res) => {
-						if (res.tapIndex === 0) {
-							// 返回我的页面 - 关闭模态框
-							this.closeAIModal();
-							uni.showToast({
-								title: '已返回我的页面',
-								icon: 'success',
-								duration: 1500
-							});
-						} else if (res.tapIndex === 1) {
-							// 刷新AI助手 - 重新加载webview
-							this.refreshAIAssistant();
-						}
-					},
-					fail: () => {
-						// 用户取消操作
-						console.log('用户取消返回操作');
-					}
-				});
-			},
-
-			// 刷新AI助手
-			refreshAIAssistant() {
-				console.log('刷新AI助手');
-				
-				// 显示加载状态
-				this.aiWebviewLoading = true;
-				
-				// 临时隐藏webview并重新显示以实现刷新效果
-				const currentUrl = this.aiAssistantUrl;
-				this.aiAssistantUrl = '';
-				
-				this.$nextTick(() => {
-					this.aiAssistantUrl = currentUrl;
-					uni.showToast({
-						title: 'AI助手已刷新',
-						icon: 'success',
-						duration: 1500
-					});
-				});
-			},
-
-			// webview加载完成
-			onWebviewLoad() {
-				console.log('AI助手webview加载完成');
-				this.aiWebviewLoading = false;
-			},
-
-			// webview加载错误
-			onWebviewError(e) {
-				console.error('AI助手webview加载错误:', e);
-				this.aiWebviewLoading = false;
-				
-				uni.showToast({
-					title: 'AI助手加载失败',
-					icon: 'error',
-					duration: 2000
+				uni.navigateTo({
+					url: '/pages/ai/chat',
+					fail: () => uni.showToast({ title: '聊天页打开失败，请重试', icon: 'none' })
 				});
 			}
 		}
@@ -848,134 +724,6 @@
 		}
 	}
 
-	// AI助手模态框样式
-	.ai-modal {
-		position: fixed;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		background-color: rgba(0, 0, 0, 0.5);
-		z-index: 9999;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		backdrop-filter: blur(8rpx);
-		
-		.ai-modal-content {
-			width: 92%;
-			height: 85%;
-			background-color: #ffffff;
-			border-radius: 24rpx;
-			overflow: hidden;
-			box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.3);
-			display: flex;
-			flex-direction: column;
-			animation: modalSlideIn 0.3s ease-out;
-			
-			.ai-modal-header {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				padding: 30rpx 40rpx;
-				background: linear-gradient(135deg, #1E88E5, #00ACC1);
-				color: #ffffff;
-				box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
-				
-				.ai-modal-left {
-					display: flex;
-					align-items: center;
-					flex: 1;
-					
-					.ai-modal-back {
-						width: 50rpx;
-						height: 50rpx;
-						background-color: rgba(255, 255, 255, 0.15);
-						border-radius: 50%;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						margin-right: 24rpx;
-						transition: all 0.3s ease;
-						border: 1px solid rgba(255, 255, 255, 0.2);
-						
-						&:active {
-							background-color: rgba(255, 255, 255, 0.25);
-							transform: scale(0.9);
-						}
-					}
-					
-					.ai-modal-title {
-						font-size: 36rpx;
-						font-weight: 600;
-						text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
-					}
-				}
-				
-				.ai-modal-close {
-					width: 60rpx;
-					height: 60rpx;
-					background-color: rgba(255, 255, 255, 0.15);
-					border-radius: 50%;
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					transition: all 0.3s ease;
-					border: 1px solid rgba(255, 255, 255, 0.2);
-					
-					&:active {
-						background-color: rgba(255, 255, 255, 0.25);
-						transform: scale(0.9);
-					}
-				}
-			}
-			
-			.ai-modal-body {
-				flex: 1;
-				position: relative;
-				
-				.ai-loading-overlay {
-					position: absolute;
-					top: 0;
-					left: 0;
-					right: 0;
-					bottom: 0;
-					background-color: #ffffff;
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					z-index: 10;
-					
-					.ai-loading-content {
-						display: flex;
-						flex-direction: column;
-						align-items: center;
-						
-						.ai-loading-spinner {
-							width: 80rpx;
-							height: 80rpx;
-							border: 6rpx solid rgba(30, 136, 229, 0.2);
-							border-top-color: rgba(30, 136, 229, 0.8);
-							border-radius: 50%;
-							animation: spin 1.2s linear infinite;
-							margin-bottom: 30rpx;
-						}
-						
-						.ai-loading-text {
-							font-size: 32rpx;
-							color: #666;
-							font-weight: 500;
-						}
-					}
-				}
-				
-				.ai-webview {
-					width: 100%;
-					height: 100%;
-				}
-			}
-		}
-	}
 
 	@keyframes modalSlideIn {
 		from {
