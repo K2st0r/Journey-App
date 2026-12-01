@@ -1,5 +1,5 @@
 <div align="center">
-<img src="../readme-cover.svg" alt="르자오 스광" width="100%" />
+<img src="../readme-cover.svg" alt="日照拾光 · Rizhao Moments" width="100%" />
 <h1>日照拾光 · Rizhao Moments</h1>
 <p><strong>도시를 발견하고, 그 이야기를 여행에 담다.</strong></p>
 <p>르자오의 해안 여행과 문화유산, AI 대화를 연결하는 Android 앱 프로토타입입니다.</p>
@@ -19,9 +19,18 @@ Rizhao Moments는 중국 르자오의 관광지와 지역 문화, AI 대화를 �
 
 ## 화면 미리보기
 
-<table><tr><td align="center"><img src="../showcase/discover.jpg" alt="관광지 목록" width="200"/><br/><b>장소 찾기</b></td><td align="center"><img src="../showcase/spot.jpg" alt="관광지 상세" width="200"/><br/><b>장소 알아보기</b></td><td align="center"><img src="../showcase/culture.jpg" alt="문화유산 상세" width="200"/><br/><b>문화 발견</b></td><td align="center"><img src="../showcase/navigation.jpg" alt="내비게이션 진입 화면" width="200"/><br/><b>탐색 진입</b></td></tr></table>
+<table align="center">
+  <tr>
+    <td align="center"><img src="../showcase/discover.jpg" alt="관광지 목록" width="200"/><br/><strong>장소 찾기</strong></td>
+    <td align="center"><img src="../showcase/spot.jpg" alt="관광지 상세" width="200"/><br/><strong>장소 알아보기</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../showcase/culture.jpg" alt="문화유산 상세" width="200"/><br/><strong>문화 발견</strong></td>
+    <td align="center"><img src="../showcase/navigation.jpg" alt="내비게이션 진입 화면" width="200"/><br/><strong>지도 및 길찾기</strong></td>
+  </tr>
+</table>
 
-*보관된 기존 화면을 예시로 보여줍니다. 현재 버전과 내용이 다를 수 있으며 표시된 평점과 수치는 예시입니다.*
+*이전 버전의 스크린샷이며 앱 화면은 중국어 간체로 표시됩니다. 현재 버전과 화면이 다를 수 있으며, 평점과 수치는 예시입니다.*
 
 ## 개발 현황
 

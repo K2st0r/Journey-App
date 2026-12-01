@@ -14,14 +14,23 @@
 
 - **日照ならではの発見**：観光スポットと地域の文化遺産を一緒に探索できます。
 - **AI との対話**：追加の質問、回答のコピー、端末内での最近の会話保存に対応。利用にはテスト用アクセスコードが必要です。
-- **さまざまな視点**：AR、3D、地図に関連する入り口を用意しています。
+- **さまざまな視点**：AR・3D コンテンツや地図にアクセスできます。
 - **旅の共有に向けて**：コミュニティやユーザー機能の基本画面を備えています。
 
 ## 画面イメージ
 
-<table><tr><td align="center"><img src="../showcase/discover.jpg" alt="観光スポット一覧" width="200"/><br/><b>スポットを探す</b></td><td align="center"><img src="../showcase/spot.jpg" alt="スポットの詳細" width="200"/><br/><b>詳細を見る</b></td><td align="center"><img src="../showcase/culture.jpg" alt="文化遺産の詳細" width="200"/><br/><b>文化を知る</b></td><td align="center"><img src="../showcase/navigation.jpg" alt="ナビゲーション画面" width="200"/><br/><b>ナビ入口</b></td></tr></table>
+<table align="center">
+  <tr>
+    <td align="center"><img src="../showcase/discover.jpg" alt="観光スポット一覧" width="200"/><br/><strong>スポットを探す</strong></td>
+    <td align="center"><img src="../showcase/spot.jpg" alt="スポットの詳細" width="200"/><br/><strong>詳細を見る</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../showcase/culture.jpg" alt="文化遺産の詳細" width="200"/><br/><strong>文化を知る</strong></td>
+    <td align="center"><img src="../showcase/navigation.jpg" alt="ナビゲーション画面" width="200"/><br/><strong>地図・ナビ</strong></td>
+  </tr>
+</table>
 
-*過去のプロジェクト画面を例として掲載しています。現在の表示とは異なる場合があり、評価や数値は例示です。*
+*スクリーンショットは旧バージョンのもので、アプリ内の表示は簡体字中国語です。現在の画面とは異なる場合があります。評価や数値は表示例です。*
 
 ## 開発状況
 

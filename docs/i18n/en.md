@@ -19,13 +19,22 @@ Rizhao Moments brings together places, local culture and AI conversation to help
 
 ## Interface preview
 
-<table><tr><td align="center"><img src="../showcase/discover.jpg" alt="Attractions list" width="200"/><br/><b>Discover places</b></td><td align="center"><img src="../showcase/spot.jpg" alt="Attraction details" width="200"/><br/><b>Explore a place</b></td><td align="center"><img src="../showcase/culture.jpg" alt="Cultural heritage detail" width="200"/><br/><b>Discover culture</b></td><td align="center"><img src="../showcase/navigation.jpg" alt="Navigation entry screen" width="200"/><br/><b>Navigation entry</b></td></tr></table>
+<table align="center">
+  <tr>
+    <td align="center"><img src="../showcase/discover.jpg" alt="Attractions list" width="200"/><br/><strong>Discover places</strong></td>
+    <td align="center"><img src="../showcase/spot.jpg" alt="Attraction details" width="200"/><br/><strong>Explore a place</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../showcase/culture.jpg" alt="Cultural heritage detail" width="200"/><br/><strong>Discover culture</strong></td>
+    <td align="center"><img src="../showcase/navigation.jpg" alt="Navigation entry screen" width="200"/><br/><strong>Maps and navigation</strong></td>
+  </tr>
+</table>
 
-*Archived project screenshots, shown as interface examples. Content and interface may differ from the current version; displayed scores and figures are illustrative.*
+*Screenshots show an earlier version of the app in Simplified Chinese. The current interface may differ, and ratings and figures shown are illustrative.*
 
 ## Project status
 
-The Android app is a prototype built with uni-app / Vue. Attractions, cultural content and AR/3D entry points have a foundation; community, maps and commerce have basic pages. The in-app AI chat connects to a Node.js service and is in controlled testing. Real-device AI acceptance, personalized itineraries and promotional copy generation remain in progress. AR, navigation and business workflows have not all been validated end to end.
+The Android app is a prototype built with uni-app / Vue. Attractions, cultural content and AR/3D entry points have a foundation; community, maps and commerce have basic pages. The in-app AI chat connects to a Node.js service and is in controlled testing. AI chat testing on physical devices, personalized itinerary suggestions and promotional copy generation are still in progress. AR, navigation and business workflows have not all been validated end to end.
 
 [Run the project and view technical details](../../README.md#本地运行) · [AI service documentation](../../server/README.md)
 
