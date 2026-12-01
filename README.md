@@ -9,6 +9,7 @@
     <img src="https://img.shields.io/badge/方向-AI%20文旅传播-d98d50?style=flat-square" alt="AI 文旅传播" />
     <img src="https://img.shields.io/badge/状态-参赛原型-666b78?style=flat-square" alt="参赛原型" />
   </p>
+  <p>简体中文 · <a href="docs/i18n/en.md">English</a> · <a href="docs/i18n/ja.md">日本語</a> · <a href="docs/i18n/ko.md">한국어</a></p>
   <p><a href="#为什么是日照拾光">项目特色</a> · <a href="#探索体验">探索体验</a> · <a href="#当前进度">当前进度</a> · <a href="#本地运行">本地运行</a> · <a href="#使用与商业授权">使用与授权</a></p>
 </div>
 
@@ -21,6 +22,19 @@
 > **发现日照** → **了解背后的文化** → **与 AI 交流** → **把旅途讲给更多人听**
 
 项目面向日照滨海文旅传播，参赛方向为 **AI 传播工具创新**。个性化行程建议和传播文案生成是后续建设方向，目前仍在完善。
+
+## 界面一览
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/showcase/discover.jpg" alt="景点列表界面" width="200" /><br /><strong>发现景点</strong></td>
+    <td align="center"><img src="docs/showcase/spot.jpg" alt="景点详情界面" width="200" /><br /><strong>了解景点</strong></td>
+    <td align="center"><img src="docs/showcase/culture.jpg" alt="文化内容详情界面" width="200" /><br /><strong>探索文化</strong></td>
+    <td align="center"><img src="docs/showcase/navigation.jpg" alt="导航入口界面" width="200" /><br /><strong>导航入口</strong></td>
+  </tr>
+</table>
+
+<sub>以上为项目归档中的历史界面截图，仅作展示；界面和内容可能与当前版本不同，图中评分及数值为示例。</sub>
 
 ## 为什么是日照拾光
 
